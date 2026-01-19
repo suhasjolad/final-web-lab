@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarphoneHub - Premium Earphones Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Internal CSS Styles -->
+    <style>
+        /* Internal Stylesheet - Page-specific styles */
+        * {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+        
+        .nav-logo span {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-weight: 700;
+            font-size: auto;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+            font-size: auto;
+        }
+        
+        .section-title {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-weight: 700;
+            font-size: auto;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            width: 100%;
+        }
+        
+        .product-name {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-weight: 600;
+            color: #000000 !important;
+            font-size: auto;
+        }
+        
+        .footer-section h3 {
+            font-family: 'Times New Roman', Times, serif !important;
+            font-weight: 700;
+            font-size: auto;
+            color: #000000 !important;
+        }
+        
+        /* ============================================
+           TASK 2: UPDATED BODY BACKGROUND (INTERNAL CSS)
+           ============================================
+           CHANGES MADE:
+           - Changed from solid cyan to gradient
+           - Gradient: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%)
+           ============================================ */
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%) !important;
+            color: #000000 !important;
+        }
+        
+        .container {
+            width: 70% !important;
+        }
+        
+        .nav-menu a {
+            color: #000000 !important;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #000080 !important;
+        }
+        
+        .hero-content h1,
+        .hero-content p {
+            color: #000000 !important;
+        }
+        
+        .section-title {
+            color: #000000 !important;
+        }
+        
+        .footer,
+        .footer * {
+            color: #000000 !important;
+        }
+        
+        .footer a {
+            color: #000080 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         TASK 2: NAVIGATION BAR - UPDATED BACKGROUND (INLINE CSS)
+         ============================================
+         CHANGES MADE:
+         - Background changed to gradient
+         - Added border-bottom for better definition
+         ============================================ -->
+    <nav class="navbar" style="background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border-bottom: 2px solid rgba(99, 102, 241, 0.2); width: 100%;">
+        <div class="nav-container" style="width: 70%; margin: 0 auto;">
+            <div class="nav-logo" style="font-family: 'Times New Roman', Times, serif; font-size: auto;">
+                <i class="fas fa-headphones" style="color: #000; font-size: auto;"></i>
+                <span style="color: #000; font-size: auto;">EarphoneHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="wishlist.html">
+                    <i class="fas fa-heart"></i> Wishlist
+                    <span class="wishlist-count">0</span>
+                </a></li>
+                <li><a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="cart-count">0</span>
+                </a></li>
+                <li><a href="feedback.html">
+                    <i class="fas fa-comment-alt"></i> Feedback
+                </a></li>
+                <li class="user-menu">
+                    <span id="user-name" class="user-name"></span>
+                    <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+                    <a href="login.html" id="login-link" class="login-link">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         TASK 2: HERO SECTION - UPDATED BACKGROUND (INLINE CSS)
+         ============================================
+         CHANGES MADE:
+         - Background changed to gradient
+         - Text colors changed to white for contrast
+         ============================================ -->
+    <section class="hero" style="background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%); position: relative; width: 100%;">
+        <div class="hero-content" style="position: relative; z-index: 1; width: 70%; margin: 0 auto;">
+            <h1 style="font-family: 'Times New Roman', Times, serif; font-weight: 800; font-size: auto; margin-bottom: 1.5rem; text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3); color: #fff;">Premium Earphones</h1>
+            <p style="font-family: 'Times New Roman', Times, serif; font-weight: 300; font-size: auto; margin-bottom: 2.5rem; opacity: 0.95; letter-spacing: 0.5px; color: #fff;">Experience Sound Like Never Before</p>
+            <a href="#products" class="cta-button" style="font-family: 'Times New Roman', Times, serif; font-weight: 600; font-size: auto; padding: 1.2rem 3rem; background: rgba(255, 255, 255, 0.95); color: #000; border-radius: 50px; text-decoration: none; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); transition: all 0.3s ease;">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section" style="background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px); border-radius: 25px; margin: 3rem auto; width: 70%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);">
+        <div class="container" style="padding: 3rem 2rem; width: 100%;">
+            <h2 class="section-title" style="font-family: 'Times New Roman', Times, serif; font-weight: 700; font-size: auto; text-align: center; margin-bottom: 3.5rem; color: #000;">Featured Products</h2>
+            <div class="products-grid" id="products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2.5rem; padding: 1rem; width: 100%;">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TASK 2: FOOTER - UPDATED BACKGROUND (INLINE CSS)
+         ============================================
+         CHANGES MADE:
+         - Background changed to gradient matching hero
+         - Text colors changed to white
+         ============================================ -->
+    <footer class="footer" style="background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%); font-family: 'Times New Roman', Times, serif; width: 100%;">
+        <div class="container" style="width: 70%; margin: 0 auto;">
+            <div class="footer-content">
+                <div class="footer-section" style="font-family: 'Times New Roman', Times, serif;">
+                    <h3 style="font-weight: 700; font-size: auto; margin-bottom: 1rem; color: #fff;">EarphoneHub</h3>
+                    <p style="font-family: 'Times New Roman', Times, serif; font-weight: 300; line-height: 1.8; color: #fff;">Your one-stop destination for premium earphones</p>
+                </div>
+                <div class="footer-section">
+                    <h4 style="font-family: 'Times New Roman', Times, serif; font-weight: 600; font-size: auto; margin-bottom: 1rem; color: #fff;">Quick Links</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.8rem;"><a href="index.html" style="font-family: 'Times New Roman', Times, serif; font-weight: 400; color: #fff; text-decoration: none; transition: all 0.3s ease; font-size: auto;">Home</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="cart.html" style="font-family: 'Times New Roman', Times, serif; font-weight: 400; color: #fff; text-decoration: none; transition: all 0.3s ease; font-size: auto;">Cart</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="wishlist.html" style="font-family: 'Times New Roman', Times, serif; font-weight: 400; color: #fff; text-decoration: none; transition: all 0.3s ease; font-size: auto;">Wishlist</a></li>
+                        <li style="margin-bottom: 0.8rem;"><a href="feedback.html" style="font-family: 'Times New Roman', Times, serif; font-weight: 400; color: #fff; text-decoration: none; transition: all 0.3s ease; font-size: auto;">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 style="font-family: 'Times New Roman', Times, serif; font-weight: 600; font-size: auto; margin-bottom: 1rem; color: #fff;">Contact</h4>
+                    <p style="font-family: 'Times New Roman', Times, serif; font-weight: 300; color: #fff; margin-bottom: 0.5rem; font-size: auto;">Email: suhasjolad2005@gmail.com</p>
+                    <p style="font-family: 'Times New Roman', Times, serif; font-weight: 300; color: #fff; font-size: auto;">Phone: +91 8217381020</p>
+                </div>
+            </div>
+            <div class="footer-bottom" style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.2); width: 100%;">
+                <p style="font-family: 'Times New Roman', Times, serif; font-weight: 300; font-size: auto; color: #fff;">&copy; 2025 EarphoneHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

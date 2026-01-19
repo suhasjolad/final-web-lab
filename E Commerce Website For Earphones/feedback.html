@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - EarphoneHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-headphones"></i>
+                <span>EarphoneHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="wishlist.html">
+                    <i class="fas fa-heart"></i> Wishlist
+                    <span class="wishlist-count">0</span>
+                </a></li>
+                <li><a href="cart.html">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                    <span class="cart-count">0</span>
+                </a></li>
+                <li><a href="feedback.html" class="active">
+                    <i class="fas fa-comment-alt"></i> Feedback
+                </a></li>
+                <li class="user-menu">
+                    <span id="user-name" class="user-name"></span>
+                    <button id="logout-btn" class="logout-btn" style="display: none;">Logout</button>
+                    <a href="login.html" id="login-link" class="login-link">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Feedback Form Section -->
+    <section class="auth-section">
+        <div class="auth-container" style="max-width: 600px;">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-comment-dots"></i>
+                    <h2>Share Your Feedback</h2>
+                    <p>We value your opinion! Please share your thoughts and suggestions</p>
+                </div>
+                <form id="feedback-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="feedback-name">
+                            <i class="fas fa-user"></i> Name
+                        </label>
+                        <input type="text" id="feedback-name" name="name" required placeholder="Your name" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" id="feedback-email" name="email" required placeholder="Your email" readonly>
+                    </div>
+                    <!-- ============================================
+                         TASK 3: MOBILE NUMBER FIELD ADDED
+                         ============================================
+                         NEW CODE: Added mobile number input field
+                         - Type: tel (telephone)
+                         - Required field
+                         - Validated using validateMobile() function
+                         - Supports Indian and international formats
+                         ============================================ -->
+                    <div class="form-group">
+                        <label for="feedback-mobile">
+                            <i class="fas fa-phone"></i> Mobile Number
+                        </label>
+                        <input type="tel" id="feedback-mobile" name="mobile" required placeholder="Enter your mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-rating">
+                            <i class="fas fa-star"></i> Rating
+                        </label>
+                        <div class="rating-container">
+                            <input type="radio" id="rating-5" name="rating" value="5" required>
+                            <label for="rating-5" class="rating-star"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating-4" name="rating" value="4" required>
+                            <label for="rating-4" class="rating-star"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating-3" name="rating" value="3" required>
+                            <label for="rating-3" class="rating-star"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating-2" name="rating" value="2" required>
+                            <label for="rating-2" class="rating-star"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating-1" name="rating" value="1" required>
+                            <label for="rating-1" class="rating-star"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-subject">
+                            <i class="fas fa-tag"></i> Subject
+                        </label>
+                        <input type="text" id="feedback-subject" name="subject" required placeholder="Brief subject of your feedback">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedback-message">
+                            <i class="fas fa-comment"></i> Message
+                        </label>
+                        <textarea id="feedback-message" name="message" rows="6" required placeholder="Share your detailed feedback, suggestions, or concerns..."></textarea>
+                    </div>
+                    <button type="submit" class="auth-button">
+                        <i class="fas fa-paper-plane"></i> Submit Feedback
+                    </button>
+                    <!-- ============================================
+                         TASK 4: CLEAR FORM BUTTON ADDED
+                         ============================================
+                         NEW CODE: Button to clear feedback form
+                         - Clears all form fields
+                         - Shows thank-you message
+                         - Styled with secondary color (pink)
+                         ============================================ -->
+                    <button type="button" id="clear-feedback-btn" class="auth-button" style="background: var(--secondary-color); margin-top: 1rem;">
+                        <i class="fas fa-eraser"></i> Clear Form
+                    </button>
+                    <!-- ============================================
+                         TASK 5: TOGGLE SPECIAL OFFERS BUTTON ADDED
+                         ============================================
+                         NEW CODE: Button to show/hide special offers section
+                         - Toggles visibility of Christmas/New Year offers
+                         - Button text changes between "Show" and "Hide"
+                         - Styled with success color (green)
+                         ============================================ -->
+                    <button type="button" id="toggle-offers-btn" class="auth-button" style="background: #10b981; margin-top: 1rem;">
+                        <i class="fas fa-eye"></i> <span id="toggle-text">Show</span> Special Offers
+                    </button>
+                    <div id="feedback-success" class="success-message"></div>
+                    <div id="feedback-error" class="error-message"></div>
+                </form>
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--border-color);">
+                    <button type="button" id="download-all-feedback-btn" class="auth-button" style="background: var(--secondary-color);">
+                        <i class="fas fa-download"></i> Download All Feedbacks
+                    </button>
+                    <p style="text-align: center; margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">
+                        Download all submitted feedbacks as a text file
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TASK 8: CHRISTMAS/NEW YEAR SPECIAL OFFERS SECTION
+         ============================================
+         NEW CODE: Added special offers section
+         - Hidden by default (display: none)
+         - Toggled by "Show/Hide Special Offers" button
+         - Styled with Internal CSS (gradient background)
+         - Includes special deals and offers
+         - Valid until January 15, 2025
+         ============================================ -->
+    <section id="special-offers-section" class="products-section" style="display: none; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 2rem auto; padding: 3rem 2rem;">
+        <div class="container" style="width: 70%; margin: 0 auto;">
+            <h2 class="section-title" style="color: white; text-align: center; margin-bottom: 2rem; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                🎄 Christmas & New Year Special Offers 🎉
+            </h2>
+            <div style="background: rgba(255,255,255,0.95); border-radius: 20px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                <h3 style="color: #667eea; font-size: 1.8rem; margin-bottom: 1rem; text-align: center;">Limited Time Deals!</h3>
+                <ul style="list-style: none; padding: 0; color: #1f2937; line-height: 2;">
+                    <li style="margin-bottom: 1rem; font-size: 1.1rem;">
+                        <i class="fas fa-gift" style="color: #ec4899; margin-right: 0.5rem;"></i>
+                        <strong>10% OFF</strong> on all orders above ₹1000 - Automatically applied at checkout!
+                    </li>
+                    <li style="margin-bottom: 1rem; font-size: 1.1rem;">
+                        <i class="fas fa-shipping-fast" style="color: #10b981; margin-right: 0.5rem;"></i>
+                        <strong>Free Shipping</strong> on orders above ₹5000
+                    </li>
+                    <li style="margin-bottom: 1rem; font-size: 1.1rem;">
+                        <i class="fas fa-star" style="color: #fbbf24; margin-right: 0.5rem;"></i>
+                        <strong>Buy 2 Get 1 Free</strong> on selected premium earphones
+                    </li>
+                    <li style="margin-bottom: 1rem; font-size: 1.1rem;">
+                        <i class="fas fa-tag" style="color: #6366f1; margin-right: 0.5rem;"></i>
+                        <strong>Extra 5% Cashback</strong> for first-time customers
+                    </li>
+                    <li style="margin-bottom: 1rem; font-size: 1.1rem;">
+                        <i class="fas fa-calendar-alt" style="color: #ef4444; margin-right: 0.5rem;"></i>
+                        <strong>Valid until:</strong> January 15, 2025
+                    </li>
+                </ul>
+                <p style="text-align: center; margin-top: 2rem; color: #6b7280; font-style: italic;">
+                    Don't miss out on these amazing deals! Shop now and enjoy premium sound quality at unbeatable prices.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EarphoneHub</h3>
+                    <p>Your one-stop destination for premium earphones</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="wishlist.html">Wishlist</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: suhasjolad2005@gmail.com</p>
+                    <p>Phone: +91 8217381020</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EarphoneHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
